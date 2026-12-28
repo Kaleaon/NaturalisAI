@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AKG Specimen Data Schema",
+  "description": "Schema for a single specimen's data manifest entry, linking morphological and genomic data.",
+  "type": "object",
+  "required": [
+    "specimenId",
+    "scientificName",
+    "collectionDate",
+    "genomicData",
+    "morphologicalData"
+  ],
+  "properties": {
+    "specimenId": {
+      "description": "A unique identifier for the specimen (e.g., MuseumID:VoucherCode).",
+      "type": "string"
+    },
+    "scientificName": {
+      "description": "The binomial scientific name from NCBI Taxonomy.",
+      "type": "string"
+    },
+    "collectionDate": {
+      "description": "Date of collection in YYYY-MM-DD format.",
+      "type": "string",
+      "format": "date"
+    },
+    "genomicData": {
+      "type": "object",
+      "properties": {
+        "genomeAssemblyURL": { "type": "string", "format": "uri" },
+        "checksum": { "type": "string" }
+      },
+      "required": ["genomeAssemblyURL", "checksum"]
+    },
+    "morphologicalData": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "modality": { "type": "string", "enum": ["CT_Scan", "3D_Surface_Scan", "Photographs"] },
+          "dataURL": { "type": "string", "format": "uri" },
+          "checksum": { "type": "string" }
+        },
+        "required": ["modality", "dataURL", "checksum"]
+      }
+    }
+  }
+}
